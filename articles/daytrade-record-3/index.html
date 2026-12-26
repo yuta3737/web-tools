@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7VPXV9BMEY"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7VPXV9BMEY');</script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6919722649745195"
+     crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <link rel="canonical" href="https://yuta-tools.com/articles/daytrade-record-3/">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <title>デイトレ実践記録③｜負けなしの5ヶ月と、資金が2ヶ月止まった理由【2026年8〜12月】 | MoneyTools</title>
+  <meta name="description" content="2026年8月3日〜12月25日の10トレードを全公開。9勝0敗1分・+15,019円でしたが、ソニーFGのナンピン7回で資金のほぼ全部が埋まり、10月下旬から2ヶ月間ほかの取引ができませんでした。負けなかった裏で何を失ったのかを数字で振り返ります。">
+  <!-- OGP / Twitter Card -->
+  <meta property="og:title" content="デイトレ実践記録③｜負けなしの5ヶ月と、資金が2ヶ月止まった理由【2026年8〜12月】 | MoneyTools">
+  <meta property="og:description" content="8〜12月は9勝0敗1分・+15,019円。ただしソニーFGのナンピン7回で資金が埋まり、2ヶ月間ほかの取引ができませんでした。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yuta-tools.com/articles/daytrade-record-3/">
+  <meta property="og:image" content="https://yuta-tools.com/ogp.png">
+  <meta property="og:site_name" content="MoneyTools">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="デイトレ実践記録③｜負けなしの5ヶ月と、資金が2ヶ月止まった理由【2026年8〜12月】 | MoneyTools">
+  <meta name="twitter:description" content="8〜12月は9勝0敗1分・+15,019円。ただしソニーFGのナンピン7回で資金が埋まり、2ヶ月間ほかの取引ができませんでした。">
+  <meta name="twitter:image" content="https://yuta-tools.com/ogp.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;800;900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;800;900&display=swap" media="print" onload="this.media='all';this.onload=null">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;800;900&display=swap"></noscript>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../article.css">
+  <style>
+    .trade-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin: 16px 0;
+    }
+    .trade-table th {
+      background: var(--primary);
+      color: var(--white);
+      padding: 10px 12px;
+      text-align: left;
+      font-weight: 700;
+    }
+    .trade-table th:first-child { border-radius: 8px 0 0 0; }
+    .trade-table th:last-child  { border-radius: 0 8px 0 0; }
+    .trade-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--gray-100);
+      color: var(--gray-700);
+      vertical-align: middle;
+    }
+    .trade-table tr:last-child td { border-bottom: none; }
+    .trade-table tr:nth-child(even) td { background: var(--gray-50); }
+    .pnl-plus  { color: var(--success-text); font-weight: 800; }
+    .pnl-minus { color: var(--danger-text);  font-weight: 800; }
+    .summary-stat {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-label { font-size: 11px; font-weight: 700; color: var(--gray-500); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; }
+    .stat-value { font-size: 22px; font-weight: 900; color: var(--gray-900); letter-spacing: -0.5px; }
+    .stat-value.plus  { color: var(--success-text); }
+    .stat-value.minus { color: var(--danger-text); }
+
+    .verdict-box {
+      background: #eff6ff;
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin: 20px 0;
+    }
+    .verdict-box h4 { font-size: 15px; font-weight: 800; color: var(--primary); margin: 0 0 12px; }
+    .verdict-box p { margin: 0 0 10px; font-size: 14px; color: var(--gray-700); line-height: 1.8; }
+    .verdict-box p:last-child { margin-bottom: 0; }
+
+    @media (max-width: 640px) {
+      .summary-stat { grid-template-columns: repeat(2, 1fr); }
+      .trade-table { font-size: 12px; }
+      .trade-table th, .trade-table td { padding: 8px 8px; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "デイトレ実践記録③｜負けなしの5ヶ月と、資金が2ヶ月止まった理由【2026年8〜12月】 | MoneyTools",
+  "description": "2026年8月3日〜12月25日の10トレードを全公開。9勝0敗1分・+15,019円でしたが、ソニーFGのナンピン7回で資金のほぼ全部が埋まり、10月下旬から2ヶ月間ほかの取引ができませんでした。負けなかった裏で何を失ったのかを数字で振り返ります。",
+  "image": "https://yuta-tools.com/ogp.png",
+  "url": "https://yuta-tools.com/articles/daytrade-record-3/",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://yuta-tools.com/articles/daytrade-record-3/" },
+  "author": {
+    "@type": "Organization", "name": "MoneyTools", "url": "https://yuta-tools.com/",
+    "logo": { "@type": "ImageObject", "url": "https://yuta-tools.com/ogp.png" }
+  },
+  "publisher": {
+    "@type": "Organization", "name": "MoneyTools", "url": "https://yuta-tools.com/",
+    "logo": { "@type": "ImageObject", "url": "https://yuta-tools.com/ogp.png" }
+  },
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://yuta-tools.com/" },
+    { "@type": "ListItem", "position": 2, "name": "記事一覧", "item": "https://yuta-tools.com/articles/" },
+    { "@type": "ListItem", "position": 3, "name": "デイトレ実践記録③｜8〜12月", "item": "https://yuta-tools.com/articles/daytrade-record-3/" }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../" class="site-logo">Money<span>Tools</span></a>
+    <nav class="header-nav">
+      <a href="../../">ホーム</a>
+      <a href="../../investment-sim/">積立投資</a>
+      <a href="../../position-calc/">ポジション計算</a>
+      <a href="../../oco-calc/">OCO計算</a>
+      <a href="../../profit-calc/">損益計算</a>
+      <a href="../../nanpin-calc/">ナンピン計算</a>
+      <a href="../../fx-calc/">FX計算</a>
+      <a href="../../ideco-calc/">iDeCo節税</a>
+      <a href="../../volume-calc/">出来高チェック</a>
+      <a href="../../unrealized-calc/">評価損益計算</a>
+      <a href="../../yutai-calc/">優待利回り</a>
+      <a href="../../dividend-calc/">配当計算</a>
+      <a href="../">記事一覧</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="メニュー"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="breadcrumb">
+  <a href="../../">ホーム</a><span>/</span>
+  <a href="../">記事一覧</a><span>/</span>
+  <span>デイトレ実践記録③｜8〜12月</span>
+</div>
+
+<div class="article-wrap">
+  <div class="article-meta">
+    <span class="article-tag">実践記録</span>
+    <span class="article-level">📒 実体験</span>
+    <span class="article-date">2026年8〜12月</span>
+  </div>
+
+  <h1 class="article-title">デイトレ実践記録③｜負けなしの5ヶ月と、資金が2ヶ月止まった理由【2026年8〜12月】</h1>
+
+  <p class="article-lead">
+    <strong>対象期間：2026年8月3日〜12月25日／10トレード</strong><br>
+    <a href="../daytrade-record-2/">前回の記録（6〜7月）</a>の続きです。結果は<strong>9勝0敗1分・+15,019円</strong>。数字だけ見れば負けなしですが、中身を見ると<strong>10月下旬から2ヶ月間、1回も取引できていません</strong>。ソニーFGのナンピンで資金のほぼ全部が埋まっていたからです。負けなかった裏で何が起きていたのかを、全取引と一緒に振り返ります。
+  </p>
+
+  <nav class="toc">
+    <div class="toc-title">この記事の目次</div>
+    <ol>
+      <li><a href="#period">この記事が対象にしている期間</a></li>
+      <li><a href="#result">5ヶ月の結果を先に</a></li>
+      <li><a href="#aug">8月：メタプラネットのナンピンが続いた（+9,259円）</a></li>
+      <li><a href="#sep">9月：ARCHIONとサイバーステップ（+4,850円）</a></li>
+      <li><a href="#sony">ソニーFG：7回の買い増しで資金が埋まった</a></li>
+      <li><a href="#stop">2ヶ月止まって失ったもの</a></li>
+      <li><a href="#honest">正直に書いておくこと</a></li>
+      <li><a href="#cumulative">累計成績</a></li>
+      <li><a href="#summary">まとめ</a></li>
+    </ol>
+  </nav>
+
+  <div class="article-body">
+
+<a href="../daytrade-record-2/" class="related-article">
+  <div class="related-article-text">
+    <div class="related-article-label">前回の記録</div>
+    <div class="related-article-title">デイトレ実践記録②｜6月-4,590円→7月+12,210円</div>
+  </div>
+  <span class="related-article-arrow">›</span>
+</a>
+
+    <h2 id="period">この記事が対象にしている期間</h2>
+    <p>前回の記事（②）は7月31日の決済で終わっています。今回はその直後の8月3日から、12月25日までです。途中に<strong>取引がまったく無い2ヶ月</strong>があるので、先に全体の流れを表にしておきます。</p>
+
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+    <table class="compare-table">
+      <tr><th>期間</th><th>内容</th><th>決済</th></tr>
+      <tr><td>〜7月31日</td><td>27トレード・+11,800円</td><td>前回の記事（②）</td></tr>
+      <tr><td>8月3日〜8月20日</td><td>メタプラネットのナンピン</td><td>3回</td></tr>
+      <tr><td>8月24日〜9月17日</td><td>ARCHION・サイバーステップ</td><td>5回</td></tr>
+      <tr><td>9月30日〜10月21日</td><td>ソニーFGを7回に分けて買う</td><td>0回</td></tr>
+      <tr><td><strong>10月22日〜12月22日</strong></td><td><strong>ソニーFGを抱えたまま、取引なし</strong></td><td><strong>0回</strong></td></tr>
+      <tr><td>12月23日〜12月25日</td><td>ソニーFGを決済・メタプラネット</td><td>2回</td></tr>
+    </table>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-title">📌 この記事の損益は口座の全取引です</div>
+      株は「ルール内」と「ルール外」を分けていません。SBI証券の約定履歴にある取引をすべて載せています。損益は<strong>税引き前・移動平均法</strong>（同じ日に複数回買った分は平均してから売りと突き合わせる）で計算しています。
+    </div>
+
+    <h2 id="result">5ヶ月の結果を先に</h2>
+
+    <div class="summary-stat">
+      <div class="stat-card">
+        <div class="stat-label">8月</div>
+        <div class="stat-value plus">+9,259円</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">9〜12月</div>
+        <div class="stat-value plus">+5,760円</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">5ヶ月合計</div>
+        <div class="stat-value plus">+15,019円</div>
+      </div>
+    </div>
+
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+    <table class="compare-table">
+      <tr><th>期間</th><th>成績</th><th>損益</th><th>1トレード平均</th></tr>
+      <tr><td>8月</td><td>3勝0敗</td><td class="pnl-plus">+9,259円</td><td>+3,086円</td></tr>
+      <tr><td>9月</td><td>4勝0敗1分</td><td class="pnl-plus">+4,850円</td><td>+970円</td></tr>
+      <tr><td>10〜11月</td><td>決済なし</td><td>—</td><td>—</td></tr>
+      <tr><td>12月</td><td>2勝0敗</td><td class="pnl-plus">+910円</td><td>+455円</td></tr>
+    </table>
+    </div>
+
+    <p>月ごとに見ると、<strong>8月が一番稼いで、そこから尻すぼみ</strong>になっています。10月と11月はゼロです。理由はこのあと書きます。</p>
+
+    <h2 id="aug">8月：メタプラネットのナンピンが続いた（+9,259円）</h2>
+    <p>7月にうまくいった「下がったら100株ずつ買い増す」を、そのままメタプラネットで続けた月です。</p>
+
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+    <table class="trade-table">
+      <tr><th>決済日</th><th>銘柄</th><th>株数</th><th>平均取得単価→売値</th><th>損益</th></tr>
+      <tr><td>8/03</td><td>メタプラネット</td><td>100株</td><td>233.7 → 239.0</td><td class="pnl-plus">+530円</td></tr>
+      <tr><td>8/18</td><td>メタプラネット</td><td>300株</td><td>226.2 → 233.0</td><td class="pnl-plus">+2,047円</td></tr>
+      <tr><td>8/20</td><td>メタプラネット</td><td><strong>200株</strong></td><td>221.6 → 255.0</td><td class="pnl-plus"><strong>+6,682円</strong></td></tr>
+    </table>
+    </div>
+
+    <h3>8/20の+6,682円の中身</h3>
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+    <table class="trade-table">
+      <tr><th>日付</th><th>売買</th><th>株価</th><th>株数</th><th>手持ち</th></tr>
+      <tr><td>8/03</td><td>買い</td><td>233.7円</td><td>200株</td><td>200株</td></tr>
+      <tr><td>8/03</td><td>一部売却</td><td>239.0円</td><td>100株</td><td>100株</td></tr>
+      <tr><td>8/04</td><td>買い増し</td><td>217.0円・224.0円</td><td>200株</td><td>300株</td></tr>
+      <tr><td>8/18</td><td>買い増し</td><td>230.0円</td><td>100株</td><td>400株</td></tr>
+      <tr><td>8/18</td><td>一部売却</td><td>233.0円</td><td>300株</td><td>100株</td></tr>
+      <tr><td>8/19</td><td>買い増し</td><td>217.0円</td><td>100株</td><td>200株</td></tr>
+      <tr><td>8/20</td><td><strong>売却</strong></td><td><strong>255.0円</strong></td><td>200株</td><td>0株</td></tr>
+    </table>
+    </div>
+
+    <p>買っては一部を売り、下がったらまた買う、を繰り返しています。最後は217円で買い増した翌日に255円まで上がり、<strong>1日で+6,682円</strong>になりました。5ヶ月の利益の<strong>44%がこの1回</strong>です。</p>
+
+    <h2 id="sep">9月：ARCHIONとサイバーステップ（+4,850円）</h2>
+    <p>9月は銘柄を変えました。どちらも、2回に分けて買って、少し戻ったところで売る形です。</p>
+
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+    <table class="trade-table">
+      <tr><th>決済日</th><th>銘柄</th><th>株数</th><th>平均取得単価→売値</th><th>損益</th></tr>
+      <tr><td>9/01</td><td>ARCHION</td><td>200株</td><td>275.0 → 280.3</td><td class="pnl-plus">+1,060円</td></tr>
+      <tr><td>9/01</td><td>サイバーステップHD</td><td>300株</td><td>169.7 → 175.0</td><td class="pnl-plus">+1,580円</td></tr>
+      <tr><td>9/04</td><td>サイバーステップHD</td><td>200株</td><td>173.2 → 179.0</td><td class="pnl-plus">+1,160円</td></tr>
+      <tr><td>9/04</td><td>ARCHION</td><td>200株</td><td>279.3 → 279.3</td><td>±0円</td></tr>
+      <tr><td>9/17</td><td>ARCHION</td><td>200株</td><td>271.8 → 277.0</td><td class="pnl-plus">+1,050円</td></tr>
+    </table>
+    </div>
+
+    <p>1回あたり+1,000円前後と、8月より小さくなっています。値幅の小さい銘柄で、<strong>5〜6円戻ったら降りる</strong>取引です。9/04のARCHIONは、買った値段と同じ値段で売っていて、損も益もありません。</p>
+
+    <h2 id="sony">ソニーFG：7回の買い増しで資金が埋まった</h2>
+    <p>この5ヶ月で一番大きな出来事です。9月末からソニーFGを買い始め、下がるたびに買い増しました。</p>
+
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+    <table class="trade-table">
+      <tr><th>項目</th><th>数字</th></tr>
+      <tr><td>買った期間</td><td>9/30〜10/21</td></tr>
+      <tr><td>買った回数</td><td><strong>7回</strong>（100株ずつ・合計700株）</td></tr>
+      <tr><td>最初の買値 → 最後の買値</td><td>156.6円 → 141.9円（−9.4%）</td></tr>
+      <tr><td>平均取得単価</td><td>148.54円</td></tr>
+      <tr><td>使った資金</td><td><strong>約104,000円</strong></td></tr>
+      <tr><td>最後に買った時点の含み損</td><td><strong>約−4,600円</strong>（141.9円・700株）</td></tr>
+      <tr><td>売却</td><td>12/23・149.1円</td></tr>
+      <tr><td>損益</td><td class="pnl-plus">+390円</td></tr>
+      <tr><td>持っていた期間</td><td><strong>84日</strong>（最初の買いから）</td></tr>
+    </table>
+    </div>
+
+    <p>結果だけ見れば<strong>プラスで終わっています</strong>。負けてはいません。でも、元手10万円の口座で約10.4万円分を1銘柄に入れたので、<strong>ほかの銘柄を買う余力がほぼゼロ</strong>になりました。10月22日から12月22日まで、取引が1回もないのはこのためです。</p>
+
+    <h3>7月・8月のナンピンと何が違ったか</h3>
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+    <table class="compare-table">
+      <tr><th>項目</th><th>メタプラネット（7〜8月）</th><th>ソニーFG（9〜10月）</th></tr>
+      <tr><td><strong>買い増しの間隔</strong></td><td>約10円（約4%）ごと</td><td>平均約2.5円（約1.6%）ごと</td></tr>
+      <tr><td><strong>買い増しの回数</strong></td><td>2〜3回</td><td><strong>7回</strong></td></tr>
+      <tr><td><strong>最大株数</strong></td><td>300〜400株</td><td>700株</td></tr>
+      <tr><td><strong>戻るまでの期間</strong></td><td>数日</td><td>約2ヶ月</td></tr>
+    </table>
+    </div>
+
+    <p>ソニーFGの間隔は、最初と最後の買値の差を6回で割った単純平均です。メタプラネットに比べて、<strong>間隔がかなり狭かった</strong>ことになります。値動きの小さい銘柄で同じ感覚のまま買い増したので、少し下がるたびに買ってしまい、あっという間に資金が尽きました。</p>
+
+    <div class="callout warn">
+      <div class="callout-title">⚠️ 間隔が狭いと、下げの途中で弾が切れる</div>
+      ナンピンは、買い増すたびに平均取得単価が下がるのが利点です。でも間隔が狭いと、<strong>本当に下がりきる前に資金が尽きます</strong>。今回は141.9円が底になって戻りましたが、もっと下げていたら、それ以上は買えず、含み損を抱えて待つしかありませんでした。
+    </div>
+
+    <h2 id="stop">2ヶ月止まって失ったもの</h2>
+    <p>ソニーFGで得たのは<strong>84日で+390円</strong>です。同じ資金を8月のように回せていたら、と考えずにはいられません。8月は3回で+9,259円、1回あたり+3,086円でした。</p>
+    <p>ただ、「回せていたらいくら勝てたか」は計算しません。その間の相場で勝てた保証はないからです。言えるのは<strong>2ヶ月間、勝つ機会も負ける機会も持てなかった</strong>ということだけです。</p>
+
+    <div class="verdict-box">
+      <h4>✅ 次に変えること</h4>
+      <p><strong>買い増しの間隔を、今までより空けます。</strong>何円刻みにするかは銘柄の値動きで変わるので、決めた数字ではなく、感覚で広めに取ります。</p>
+      <p>目的は、資金が全部埋まる前に下げが止まるようにすることです。間隔を空ければ、同じ資金でより深い下げまで耐えられます。</p>
+    </div>
+
+    <a href="../../nanpin-calc/" class="tool-cta">
+      <div class="tool-cta-left">
+        <div class="tool-cta-label">無料ツール</div>
+        <div class="tool-cta-title">ナンピン計算ツール</div>
+        <div class="tool-cta-sub">買い増し後の平均取得単価・評価損益・建値回復に必要な値上がり率を自動計算</div>
+      </div>
+      <div class="tool-cta-arrow">›</div>
+    </a>
+
+    <h2 id="honest">正直に書いておくこと</h2>
+
+    <div class="example-box">
+      <div class="example-box-title">⚠️ 負けなしは「損切りしなかった」だけ</div>
+      <p>9勝0敗1分ですが、損切りが上手くなったわけではありません。<strong>含み損になっても、戻るまで待っただけ</strong>です。ソニーFGは最大で約−4,600円の含み損を抱え、2ヶ月待ってやっと+390円で抜けました。前回の記事で「本当の課題（損切りできるか）はまだ検証されていない」と書きましたが、<strong>今回もまだ検証されていません</strong>。</p>
+    </div>
+
+    <div class="example-box">
+      <div class="example-box-title">⚠️ メタプラネットは、あのあと大きく下がった</div>
+      <p>8月に255円で売ったメタプラネットを、12月には154.6円で買っています。<strong>4ヶ月で約4割下がっていた</strong>ことになります。8月のやり方（10円下がるごとに100株）を続けていたら、230円から155円までに7回ほど買い増すことになり、ソニーFG以上に資金が埋まっていたはずです。<strong>ナンピンがうまくいったのは、下げ続けない相場だったから</strong>、という前回の注意書きがそのまま当てはまります。</p>
+    </div>
+
+    <div class="example-box">
+      <div class="example-box-title">⚠️ 「デイトレ」と呼べる取引は少ない</div>
+      <p>タイトルはシリーズ名のまま「デイトレ」にしていますが、その日のうちに決済したのは、8/03のメタプラネット、9/01のサイバーステップ、9/04のARCHIONの3回だけです。ほとんどは数日から数週間、ソニーFGは84日持っています。<strong>実態はスイングトレード</strong>です。</p>
+    </div>
+
+    <div class="example-box">
+      <div class="example-box-title">⚠️ まだ持っている株がある</div>
+      <p>12月26日時点で、<strong>メタプラネット100株（平均154.8円）</strong>と<strong>パーソルHD 100株（275.0円）</strong>を持っています。この2つの損益は、この記事の数字に入っていません。決済したら次の記録に載せます。</p>
+    </div>
+
+    <h2 id="cumulative">累計成績</h2>
+    <p>4月に始めてからの通算です（決済済みの分だけ）。</p>
+
+    <div class="summary-stat">
+      <div class="stat-card">
+        <div class="stat-label">通算トレード</div>
+        <div class="stat-value">37回</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">勝率</div>
+        <div class="stat-value">76%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">税引後の損益</div>
+        <div class="stat-value plus">約+21,371円</div>
+      </div>
+    </div>
+
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+    <table class="compare-table">
+      <tr><th>期間</th><th>トレード</th><th>勝敗</th><th>損益（税引き前）</th></tr>
+      <tr><td>4〜7月</td><td>27</td><td>19勝8敗</td><td class="pnl-plus">+11,800円</td></tr>
+      <tr><td>8月</td><td>3</td><td>3勝0敗</td><td class="pnl-plus">+9,259円</td></tr>
+      <tr><td>9〜12月</td><td>7</td><td>6勝0敗1分</td><td class="pnl-plus">+5,760円</td></tr>
+      <tr><td><strong>通算</strong></td><td><strong>37</strong></td><td><strong>28勝8敗1分</strong></td><td class="pnl-plus"><strong>+26,819円</strong></td></tr>
+    </table>
+    </div>
+
+    <p>税引き前+26,819円から約20.315%の税金を引いて、手元に残るのは<strong>約21,371円</strong>です（税金の計算方法は<a href="../tax-calculation/">こちら</a>）。12月26日時点の口座の評価額は、持っている2銘柄を含めて<strong>121,500円</strong>でした（元手10万円）。</p>
+
+    <div class="callout info">
+      <div class="callout-title">💡 9ヶ月で約+21%をどう見るか</div>
+      元手10万円に対して約21%なので、数字としては悪くありません。ただし利益の多くはメタプラネットの数回から出ていて、そのメタプラネットはその後4割下がっています。<strong>同じことが次も起きるとは限りません</strong>。
+    </div>
+
+    <div class="callout info">
+      <div class="callout-title">💡 口座をまだ持っていない方へ</div>
+      手数料が安い証券会社ほど、少額トレードでは差が出ます。口座開設は無料です。
+    </div>
+    <a href="https://h.accesstrade.net/sp/cc?rk=01000t2900os8p" rel="nofollow noopener" target="_blank" referrerpolicy="no-referrer-when-downgrade" class="broker-cta">松井証券 口座開設（1日50万円まで手数料0円・無料）</a>
+    <a href="https://h.accesstrade.net/sp/cc?rk=0100h3p700os8p" rel="nofollow noopener" target="_blank" referrerpolicy="no-referrer-when-downgrade" class="broker-cta sub" style="margin-bottom:24px;">マネックス証券 口座開設（無料）</a>
+
+    <div class="summary-box">
+      <h3 id="summary">まとめ</h3>
+      <ul>
+        <li><strong>2026年8月3日〜12月25日の10トレードは、9勝0敗1分・+15,019円</strong>。</li>
+        <li>利益の44%は、8/20のメタプラネット1回（+6,682円）。</li>
+        <li>ソニーFGを<strong>7回に分けて買い、資金の約10.4万円が埋まった</strong>。84日持って+390円。</li>
+        <li>その間の<strong>10月22日〜12月22日は、取引ゼロ</strong>。</li>
+        <li>原因は<strong>買い増しの間隔が狭すぎた</strong>こと（メタプラネット約4%ごと、ソニーFG約1.6%ごと）。次は間隔を空ける。</li>
+        <li>負けなしは「損切りしなかった」だけで、損切りの課題はまだ検証されていない。</li>
+        <li>通算37トレード・28勝8敗1分・税引後<strong>約+21,371円</strong>。</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div><div class="footer-brand">Money<span>Tools</span></div><p>資産形成に役立つ無料計算ツール</p></div>
+      <div class="footer-links">
+        <div><h4>ツール</h4><ul>
+            <li><a href="../../investment-sim/">積立投資シミュレーター</a></li>
+            <li><a href="../../position-calc/">ポジションサイズ計算ツール</a></li>
+            <li><a href="../../oco-calc/">OCO注文計算ツール</a></li>
+            <li><a href="../../profit-calc/">株式損益計算ツール</a></li>
+            <li><a href="../../nanpin-calc/">ナンピン計算ツール</a></li>
+            <li><a href="../../fx-calc/">FX計算ツール</a></li>
+            <li><a href="../../ideco-calc/">iDeCo節税額シミュレーター</a></li>
+            <li><a href="../../volume-calc/">出来高・売買代金チェック</a></li>
+            <li><a href="../../unrealized-calc/">保有株の評価損益</a></li>
+            <li><a href="../../yutai-calc/">株主優待利回り計算</a></li>
+            <li><a href="../../dividend-calc/">配当金計算ツール</a></li>
+          </ul></div>
+        <div><h4>情報</h4><ul>
+          <li><a href="../../privacy/">プライバシーポリシー</a></li>
+          <li><a href="../../disclaimer/">免責事項</a></li>
+          <li><a href="../../about/">運営者情報</a></li>
+          <li><a href="../../contact/">お問い合わせ</a></li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="footer-disclaimer">※ 本記事は個人の取引記録であり、特定の銘柄・手法を推奨するものではありません。投資判断はご自身の責任でお願いします。掲載の損益は実際の約定履歴に基づく数値です。</div>
+    <div class="footer-bottom"><p>&copy; 2026 MoneyTools. All rights reserved.</p></div>
+  </div>
+</footer>
+<script src="../../js/nav.js"></script>
+</body>
+</html>
