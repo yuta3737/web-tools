@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7VPXV9BMEY"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-7VPXV9BMEY');</script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6919722649745195"
+     crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <link rel="canonical" href="https://yuta-tools.com/articles/fx-record-6/">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <title>FX実践記録⑥｜5万円が2万円になった理由と、やり方を変えた話【2026年7〜12月】 | MoneyTools</title>
+  <meta name="description" content="2026年7月に5万円で始めたFX口座が20,833円になるまでの全経緯。損失の大半は見ていない時間に持っていた数回でした。10月29日〜12月27日は取引なし。次に試す4時間足のやり方（入るのは勘・出口は機械）も書きます。">
+  <!-- OGP / Twitter Card -->
+  <meta property="og:title" content="FX実践記録⑥｜5万円が2万円になった理由と、やり方を変えた話【2026年7〜12月】 | MoneyTools">
+  <meta property="og:description" content="5万円の口座を削ったのは、見ていない時間に持っていた数回でした。2ヶ月休んで決めた、4時間足を朝と夜だけ見るやり方も書きます。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yuta-tools.com/articles/fx-record-6/">
+  <meta property="og:image" content="https://yuta-tools.com/ogp.png">
+  <meta property="og:site_name" content="MoneyTools">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FX実践記録⑥｜5万円が2万円になった理由と、やり方を変えた話【2026年7〜12月】 | MoneyTools">
+  <meta name="twitter:description" content="5万円の口座を削ったのは、見ていない時間に持っていた数回でした。2ヶ月休んで決めた、4時間足を朝と夜だけ見るやり方も書きます。">
+  <meta name="twitter:image" content="https://yuta-tools.com/ogp.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;800;900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;800;900&display=swap" media="print" onload="this.media='all';this.onload=null">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;800;900&display=swap"></noscript>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../article.css">
+  <style>
+    .trade-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin: 16px 0;
+    }
+    .trade-table th {
+      background: var(--primary);
+      color: var(--white);
+      padding: 10px 12px;
+      text-align: left;
+      font-weight: 700;
+    }
+    .trade-table th:first-child { border-radius: 8px 0 0 0; }
+    .trade-table th:last-child  { border-radius: 0 8px 0 0; }
+    .trade-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--gray-100);
+      color: var(--gray-700);
+      vertical-align: middle;
+    }
+    .trade-table tr:last-child td { border-bottom: none; }
+    .trade-table tr:nth-child(even) td { background: var(--gray-50); }
+    .pnl-plus  { color: var(--success-text); font-weight: 800; }
+    .pnl-minus { color: var(--danger-text);  font-weight: 800; }
+
+    .summary-stat {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-label { font-size: 11px; font-weight: 700; color: var(--gray-500); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; }
+    .stat-value { font-size: 22px; font-weight: 900; color: var(--gray-900); letter-spacing: -0.5px; }
+    .stat-value.plus  { color: var(--success-text); }
+    .stat-value.minus { color: var(--danger-text); }
+
+    .verdict-box {
+      background: #eff6ff;
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin: 20px 0;
+    }
+    .verdict-box h4 { font-size: 15px; font-weight: 800; color: var(--primary); margin: 0 0 12px; }
+    .verdict-box p { margin: 0 0 10px; font-size: 14px; color: var(--gray-700); line-height: 1.8; }
+    .verdict-box p:last-child { margin-bottom: 0; }
+
+    .balance-box {
+      background: #fef2f2;
+      border: 2px solid var(--danger);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin: 20px 0;
+      text-align: center;
+    }
+    .balance-box .bl-label { font-size: 12px; font-weight: 700; color: var(--gray-600); margin-bottom: 8px; }
+    .balance-box .bl-main { font-size: 15px; font-weight: 800; color: var(--gray-800); line-height: 1.9; }
+    .balance-box .bl-main strong { font-size: 26px; color: var(--danger-text); }
+
+    /* 5件 vs 73件の対比 */
+    .split-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 22px 0;
+    }
+    .split-cell {
+      border-radius: 14px;
+      padding: 18px 16px;
+      text-align: center;
+    }
+    .split-cell.bad  { background: #fef2f2; border: 2px solid var(--danger); }
+    .split-cell.good { background: #f0fdf4; border: 2px solid var(--success); }
+    .split-cell .sc-count { font-size: 12px; font-weight: 700; color: var(--gray-600); margin-bottom: 6px; }
+    .split-cell .sc-main  { font-size: 24px; font-weight: 900; letter-spacing: -0.5px; line-height: 1.3; }
+    .split-cell.bad  .sc-main { color: var(--danger-text); }
+    .split-cell.good .sc-main { color: var(--success-text); }
+    .split-cell .sc-sub { font-size: 12px; color: var(--gray-600); margin-top: 6px; font-weight: 700; }
+
+    .rule-single {
+      background: var(--gray-900);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 24px 22px;
+      margin: 22px 0;
+      text-align: center;
+    }
+    .rule-single .rs-label { font-size: 11px; font-weight: 700; letter-spacing: 1px; opacity: .7; margin-bottom: 10px; }
+    .rule-single .rs-main { font-size: 19px; font-weight: 900; line-height: 1.6; }
+    .rule-single .rs-sub { font-size: 13px; opacity: .85; margin-top: 12px; line-height: 1.8; }
+
+    @media (max-width: 640px) {
+      .summary-stat { grid-template-columns: repeat(2, 1fr); }
+      .trade-table { font-size: 12px; }
+      .trade-table th, .trade-table td { padding: 8px 8px; }
+      .balance-box .bl-main strong { font-size: 22px; }
+      .split-box { grid-template-columns: 1fr; }
+      .rule-single .rs-main { font-size: 17px; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "FX実践記録⑥｜5万円が2万円になった理由と、やり方を変えた話【2026年7〜12月】 | MoneyTools",
+  "description": "5万円の口座を削ったのは、見ていない時間に持っていた数回でした。2ヶ月休んで決めた、4時間足を朝と夜だけ見るやり方も書きます。",
+  "image": "https://yuta-tools.com/ogp.png",
+  "url": "https://yuta-tools.com/articles/fx-record-6/",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://yuta-tools.com/articles/fx-record-6/" },
+  "author": {
+    "@type": "Organization", "name": "MoneyTools", "url": "https://yuta-tools.com/",
+    "logo": { "@type": "ImageObject", "url": "https://yuta-tools.com/ogp.png" }
+  },
+  "publisher": {
+    "@type": "Organization", "name": "MoneyTools", "url": "https://yuta-tools.com/",
+    "logo": { "@type": "ImageObject", "url": "https://yuta-tools.com/ogp.png" }
+  },
+  "datePublished": "2026-12-27",
+  "dateModified": "2026-12-27"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://yuta-tools.com/" },
+    { "@type": "ListItem", "position": 2, "name": "記事一覧", "item": "https://yuta-tools.com/articles/" },
+    { "@type": "ListItem", "position": 3, "name": "FX実践記録⑥｜2026年7〜12月", "item": "https://yuta-tools.com/articles/fx-record-6/" }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../../" class="site-logo">Money<span>Tools</span></a>
+    <nav class="header-nav">
+      <a href="../../">ホーム</a>
+      <a href="../../investment-sim/">積立投資</a>
+      <a href="../../position-calc/">ポジション計算</a>
+      <a href="../../oco-calc/">OCO計算</a>
+      <a href="../../profit-calc/">損益計算</a>
+      <a href="../../nanpin-calc/">ナンピン計算</a>
+      <a href="../../fx-calc/">FX計算</a>
+      <a href="../../ideco-calc/">iDeCo節税</a>
+      <a href="../../volume-calc/">出来高チェック</a>
+      <a href="../../unrealized-calc/">評価損益計算</a>
+      <a href="../../yutai-calc/">優待利回り</a>
+      <a href="../../dividend-calc/">配当計算</a>
+      <a href="../">記事一覧</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="メニュー"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="breadcrumb">
+  <a href="../../">ホーム</a><span>/</span>
+  <a href="../">記事一覧</a><span>/</span>
+  <span>FX実践記録⑥｜2026年7〜12月</span>
+</div>
+
+<div class="article-wrap">
+  <div class="article-meta">
+    <span class="article-tag">実践記録</span>
+    <span class="article-level">📒 実体験</span>
+    <span class="article-date">2026年12月</span>
+  </div>
+
+  <h1 class="article-title">FX実践記録⑥｜5万円が2万円になった理由と、やり方を変えた話【2026年7〜12月】</h1>
+
+  <p class="article-lead">
+    対象期間：2026年10月29日〜12月27日／0トレード（取引なし）。前回は10月12日〜10月28日です。
+    新しい成績がないので、今回は<strong>7月に5万円で始めた口座が20,833円になるまでの経緯</strong>を、初めて通して書きます。
+    大きく削ったのは、見ていない時間に持っていた数回でした。あわせて、2ヶ月休んで決めた次のやり方も書きます。
+  </p>
+
+  <nav class="toc">
+    <div class="toc-title">この記事の目次</div>
+    <ol>
+      <li><a href="#period">この記事が対象にしている期間</a></li>
+      <li><a href="#result">先に結論：5万円は20,833円になった</a></li>
+      <li><a href="#timeline">4ヶ月で何が起きたか</a></li>
+      <li><a href="#cause">減った大半は「見ていない時間に持っていた数回」</a></li>
+      <li><a href="#tried">この4ヶ月で変えてきたこと</a></li>
+      <li><a href="#promise">前回予告したことは、やっていません</a></li>
+      <li><a href="#new">次に試すやり方：4時間足を朝と夜だけ見る</a></li>
+      <li><a href="#honest">正直に書いておくこと</a></li>
+      <li><a href="#summary">まとめ</a></li>
+    </ol>
+  </nav>
+
+  <a href="../fx-record-5/" class="related-article">
+    <div class="related-article-text">
+      <div class="related-article-label">前回の記事</div>
+      <div class="related-article-title">FX実践記録⑤｜勝ちと負けは入った直後に決まっていた【2026年10月】</div>
+    </div>
+    <span class="related-article-arrow">›</span>
+  </a>
+
+  <div class="article-body">
+
+    <h2 id="period">この記事が対象にしている期間</h2>
+    <p>前回（⑤）は10月12日〜10月28日でした。今回はその続きですが、<strong>10月29日から今日（12月27日）まで、FXの取引は1件もしていません。</strong></p>
+
+    <div class="table-wrap">
+    <table class="trade-table">
+      <tr><th>期間</th><th>件数</th><th>結果</th><th>記事</th></tr>
+      <tr><td>7月</td><td>48件</td><td class="pnl-minus">−6,014円</td><td>①</td></tr>
+      <tr><td>8月3日〜8月7日</td><td>30件</td><td class="pnl-minus">−5,104円</td><td>②</td></tr>
+      <tr><td>9月21日〜9月28日</td><td>17件</td><td class="pnl-plus">+2,115円</td><td>③</td></tr>
+      <tr><td>9月29日〜10月6日</td><td>13件</td><td class="pnl-plus">+113円</td><td>④</td></tr>
+      <tr><td>10月12日〜10月28日</td><td>20件</td><td class="pnl-plus">+464円</td><td>⑤</td></tr>
+      <tr><td><strong>10月29日〜12月27日</strong></td><td><strong>0件</strong></td><td><strong>±0円</strong></td><td>この記事</td></tr>
+      <tr><td>9月21日からのルール通算</td><td>57件</td><td class="pnl-minus">−1,283円</td><td>⑤時点</td></tr>
+    </table>
+    </div>
+
+    <p>③〜⑤の数字は、そのとき使っていたルールどおりに入れた分だけです。口座全体の動きは、この表には出ていません。11月の月次取引報告書は「お取引はございません」で、口座の残高は10月末と同じ<strong>20,833円</strong>でした。12月も取引していません。</p>
+
+    <p>新しい成績がないので、今回は2つのことを書きます。<strong>1つは、5万円で始めた口座が20,833円になるまでに何が起きたか。</strong>これまでの記事は期間ごとに区切って書いてきたので、通して見たことがありませんでした。<strong>もう1つは、次に試すやり方です。</strong></p>
+
+    <h2 id="result">先に結論：5万円は20,833円になった</h2>
+
+    <div class="summary-stat">
+      <div class="stat-card">
+        <div class="stat-label">始めたとき（7月）</div>
+        <div class="stat-value">50,000円</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">今（12月）</div>
+        <div class="stat-value">20,833円</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">減った額</div>
+        <div class="stat-value minus">−29,167円</div>
+      </div>
+    </div>
+
+    <p>4ヶ月で<strong>58.3%</strong>を失いました。入金も出金もしていないので、この差はすべてトレードの結果です。</p>
+
+    <h2 id="timeline">4ヶ月で何が起きたか</h2>
+
+    <p>月次報告書と過去の記事の数字をつなぐと、こうなります。</p>
+
+    <div class="table-wrap">
+    <table class="trade-table">
+      <tr><th>期間</th><th>増減</th><th>期間末の残高</th></tr>
+      <tr><td>7月</td><td class="pnl-minus">−6,014円</td><td>43,986円</td></tr>
+      <tr><td>8月3日〜8月7日</td><td class="pnl-minus">−5,104円</td><td>38,882円</td></tr>
+      <tr><td><strong>8月8日〜9月30日</strong></td><td class="pnl-minus"><strong>−15,836円</strong></td><td>23,046円</td></tr>
+      <tr><td>10月</td><td class="pnl-minus">−2,213円</td><td>20,833円</td></tr>
+      <tr><td>11月〜12月</td><td>±0円</td><td>20,833円</td></tr>
+    </table>
+    </div>
+
+    <p>減った額の半分以上が、<strong>8月中旬から9月の約1ヶ月半</strong>に集中しています。ここは記事③で「397トレード・−19,176円」とだけ書いて、中身には触れなかった期間です。今回はここを書きます。</p>
+
+    <div class="callout info">
+      <div class="callout-title">💡 9月末の残高の出し方</div>
+      10月の月次報告書は、期間末の残高が20,833円で、10月の損益が−2,213円です。入出金はありません。なので10月の初めは23,046円だったことになります。8月7日の38,882円との差が−15,836円です。
+    </div>
+
+    <h2 id="cause">減った大半は「見ていない時間に持っていた数回」</h2>
+
+    <p>8月と9月の取引報告書を明細まで並べると、大きく減った場面ははっきりしていました。</p>
+
+    <div class="table-wrap">
+    <table class="trade-table">
+      <tr><th>建てた日時</th><th>中身</th><th>結果</th></tr>
+      <tr><td>8月4日 0:07</td><td>売り5,000通貨を46時間持ったまま</td><td class="pnl-minus">−4,484円（−89.7pips）</td></tr>
+      <tr><td>9月2日 14:08</td><td>仕事中に買い6,000通貨を建てて、そのまま放置</td><td class="pnl-minus">翌朝の時点で−8,478円（−141pips）</td></tr>
+    </table>
+    </div>
+
+    <p>9月2日の分は、翌朝5時30分の時点で<strong>建玉余力が−2,467円</strong>になっていました。強制ロスカットの手前です。最終的に約1万円の損失になり、元手5万円の口座は約3万円になりました。</p>
+
+    <p>一方で、細かい往復はそれほど負けていません。8月の往復の合計は<strong>−256円</strong>、9月1日の28件は<strong>+133円</strong>でした。何百回も売買して、ほぼトントンです。</p>
+
+    <h3>短すぎるか、長すぎるかの二択だった</h3>
+    <p>9月1日の明細を見ると、14件すべてが<strong>±6pips以内</strong>で決済されていました。そのときは25pipsで損切りと利確を置くルールにしていましたが、そこまで届いた取引は1件もありません。注文は置いていても、その前に自分の手で決済していたということです。</p>
+    <p>反対に、放置した2回だけは89pips、141pipsと桁違いに大きくなっています。<strong>数pipsで手が出るか、141pipsまで固まるか。その中間がありませんでした。</strong></p>
+
+    <h3>放置ではない減り方もあった</h3>
+    <p>9月3日から9月12日にも、さらに約8,000円減っています。この期間は注文を置いて守っていた、というのが自分の記憶です。それでも減りました。<strong>「放置さえしなければ勝てた」とまでは言えません。</strong>言えるのは、口座を大きく削ったのが放置した数回だった、というところまでです。</p>
+
+    <h2 id="tried">この4ヶ月で変えてきたこと</h2>
+
+    <p>負けるたびに、やり方を変えてきました。並べるとこうなります。</p>
+
+    <div class="table-wrap">
+    <table class="trade-table">
+      <tr><th>時期</th><th>変えたこと</th><th>どうなったか</th></tr>
+      <tr><td>8月10日</td><td>建てると同時に25pipsの損切りを必ず置く。0時までに閉じる</td><td>9月2日に仕事中の放置で約−1万円</td></tr>
+      <tr><td>9月3日</td><td>仕事中は建てない</td><td>9月12日までにさらに約−8,000円</td></tr>
+      <tr><td>9月21日</td><td>過去データで作ったルールに切り替え。通知が来たら入る</td><td>10月28日までの57件で−1,283円。口座全体もマイナス</td></tr>
+      <tr><td>10月12日</td><td>線を割ったら必ず切る</td><td>⑤の20件で+464円</td></tr>
+      <tr><td>11月1日</td><td>ルールの元にした過去検証に誤りが見つかり、ルールを止めた</td><td>そのまま取引をやめた</td></tr>
+    </table>
+    </div>
+
+    <h3>過去検証の誤り</h3>
+    <p>11月1日に、ルールを作るのに使った過去データの検証に誤りがあることが分かりました。足が確定する前に、その足の終値を使って判定していたのです。<strong>1本先の値段を知っている状態で売買したことになっていました。</strong>直して測り直すと、どのルールも成績が下がりました。いちばん下がったものは、プロフィットファクターが2.29から1.16になりました。</p>
+    <p>③〜⑤の実際の成績は、この誤りとは関係ありません。実際にお金を入れて取引した結果だからです。ただ、「過去の検証でも勝てている」という裏付けは崩れました。</p>
+
+    <h2 id="promise">前回予告したことは、やっていません</h2>
+    <p>前回の記事の最後に、次回は「入って伸びなければ切る」を実際のルールにして試す、と書きました。<strong>これはやっていません。</strong></p>
+    <p>理由は、取引そのものを止めたからです。上の誤りが見つかったのに加えて、<strong>1日に何度もチャートを見るやり方を、もう続けられない</strong>と判断しました。</p>
+    <p>9月21日からのルールは、15分足や5分足で線を割ったら決済する作りでした。終値の確認は、多いもので1日288回になります。仕事をしながらそれをやると、9月2日のように、仕事中に建てた時点で決済を選べなくなります。8月10日に決めたやり方は「仕事中は見ない」設計でしたが、実際には仕事中もチャートを見てしまい、仕事にも差し支えていました。</p>
+
+    <h2 id="new">次に試すやり方：4時間足を朝と夜だけ見る</h2>
+
+    <p>2ヶ月休んで、次のように決めました。</p>
+
+    <div class="table-wrap">
+    <table class="trade-table">
+      <tr><th>項目</th><th>決めたこと</th></tr>
+      <tr><td>見る足</td><td>4時間足（4時間で1本のローソク足）</td></tr>
+      <tr><td>見る回数</td><td>朝と夜の1日2回だけ。入るのも、損切りを動かすのもこのときだけ。仕事中は建てない</td></tr>
+      <tr><td>入るかどうか</td><td><strong>自分の勘で決める</strong></td></tr>
+      <tr><td>1回の損失</td><td>1,500円まで。損切りの位置から逆算して量を決める</td></tr>
+      <tr><td>損切り</td><td>入る前に必ず置く。直近の「谷」の10pips下（売りは「山」の10pips上）。遠ざけない</td></tr>
+      <tr><td>利確</td><td>置かない。値段が伸びたら、損切りを後ろから追いかけさせる</td></tr>
+      <tr><td>保有</td><td>2〜3日以上を想定。週末も持ち越す</td></tr>
+      <tr><td>同時に持つ数</td><td>1つだけ</td></tr>
+      <tr><td>大きな発表</td><td>米雇用統計・FOMC・日銀の会合の前日からは新しく入らない</td></tr>
+    </table>
+    </div>
+
+    <h3>入るのは勘、出るのは機械</h3>
+    <p>いちばん大きな変更は、<strong>入る判断をルールから外して、自分の勘に戻したこと</strong>です。</p>
+    <p>理由は2つあります。1つは、4時間足と日足でも機械的なルールを過去データで探したことです。結果は、出口を変えても入口を変えても、検証に使っていない期間では全部崩れました。<strong>機械で決められる「勝てる入口」は見つかっていません。</strong></p>
+    <p>もう1つは、残っている候補のルールで「いくら賭けたらいくらになるか」を計算すると、増え方がじわじわだったことです。仮に勝てたとしても、2万円の口座ではほとんど増えません。<strong>一気に増える可能性を残すなら、入口は人間が決めるしかない</strong>、というのが今の考えです。</p>
+    <p>そのかわり、出口と1回の損失は先に決めて、機械的に守ります。これまで口座を削ったのは「入り方」ではなく「切れなかったこと」だったからです。</p>
+
+    <h3>損切りの位置の決め方</h3>
+    <p>値段は上がったり下がったりしながら動くので、チャートには山と谷ができます。4時間足で、<strong>前後2本ずつの足より安値が低い足</strong>を「谷」と決めました。小さなデコボコは数えず、はっきりした谷だけを使います。</p>
+    <p>買うときは、今の値段より下にある一番新しい谷の、<strong>10pips下</strong>に損切りを置きます。谷ちょうどに置くと、谷まで落ちてから反発する動きだけで切られてしまうからです。売るときは、山の10pips上に置きます。</p>
+
+    <h3>量の決め方</h3>
+    <p>量は、損切りに当たったときにちょうど1,500円負ける分にします。</p>
+    <div class="table-wrap">
+    <table class="trade-table">
+      <tr><th>例</th><th>数字</th></tr>
+      <tr><td>買う値段</td><td>156.00円</td></tr>
+      <tr><td>直近の谷</td><td>155.00円</td></tr>
+      <tr><td>損切り</td><td>154.90円（谷の10pips下）</td></tr>
+      <tr><td>損切りまでの幅</td><td>110pips</td></tr>
+      <tr><td>量</td><td>1,500円 ÷ 110pips × 100 ＝ 1,363 → <strong>1,360通貨</strong></td></tr>
+      <tr><td>損切りに当たったとき</td><td>110pips × 13.6円 ＝ <strong>−1,496円</strong></td></tr>
+    </table>
+    </div>
+    <p>損切りが遠いときは量を減らします。損失は1,500円のままで、入るのは見送りません。反対に損切りが近すぎると量が増えすぎるので、証拠金が口座の7割を超える分は削ります。</p>
+
+    <h3>出口：損切りを後ろから追いかけさせる</h3>
+    <p>上の例の続きです。</p>
+    <ol>
+      <li><strong>157.10円まで上がった（損切り幅と同じ110pips）</strong>：損切りを買った値段の156.00円まで上げる。ここから先は負けない。</li>
+      <li><strong>158.50円まで上がって、157.60円まで戻ってから、また上がった</strong>：157.60円が新しい谷になるので、損切りを157.50円まで上げる。切られても+2,040円が残る。</li>
+      <li><strong>160.00円まで上がって、158.80円まで戻ってから、また上がった</strong>：損切りを158.70円まで上げる。切られても+3,670円が残る。</li>
+      <li><strong>ある日、下がって158.70円に当たった</strong>：そこで終わり。+270pips、+3,670円。</li>
+    </ol>
+    <p>天井の160.00円では売れていません。ピークから130pips返しています。<strong>この返す分が、大きな流れに最後まで乗るための代わりに払うもの</strong>だと考えています。</p>
+
+    <h3>計算は自分でしない</h3>
+    <p>谷を探して量を計算するのは、間違えやすいうえに面倒です。そこで、朝8時と夜21時に「今買うなら損切りはいくらで何通貨、今売るなら…」という計算結果がスマホに届くようにしました。自分がやるのは、チャートを見て入るかどうかを決めることと、その数字で注文を出すことだけです。</p>
+
+    <h2 id="honest">正直に書いておくこと</h2>
+
+    <h3>1回1,500円は、口座の7.2%です</h3>
+    <p>以前の記事では「1回の損失は口座の2%まで」と書いていました。1,500円は20,833円の<strong>7.2%</strong>で、その3倍以上です。13回続けて損切りされると、口座はほぼなくなります。</p>
+    <p>小さく賭けても、2万円の口座では勝っても増えません。かといって大きく賭ければ、早く終わります。1,500円は、その間で「試しにこの額でやってみる」と決めた数字です。正解だと思っているわけではありません。</p>
+
+    <h3>このやり方には、過去検証の裏付けがありません</h3>
+    <p>入口が勘なので、過去のデータで成績を測ることができません。上に書いたとおり、機械的な4時間足のルールは過去検証で全部崩れています。<strong>勝てるかどうかは、やってみないと分からない状態です。</strong></p>
+
+    <h3>週末をまたぐと1,500円を超えて負けることがあります</h3>
+    <p>週末に持ち越すと決めたので、月曜の朝に値段が飛んで始まると、損切りの位置より不利な値段で決済されることがあります。その場合は1,500円を超えて負けます。2〜3日以上持つ前提なので、これは受け入れることにしました。</p>
+
+    <h3>この記事に新しい成績はありません</h3>
+    <p>10月29日から取引していないので、今回の記事は振り返りと計画だけです。新しいやり方の成績は、次回から書きます。</p>
+
+    <div class="summary-box">
+      <h3 id="summary">まとめ</h3>
+      <ul>
+        <li>対象期間は<strong>2026年10月29日〜12月27日・取引なし</strong>。口座は20,833円のまま。</li>
+        <li>7月に5万円で始めた口座は<strong>20,833円</strong>になった。4ヶ月で−29,167円（−58.3%）。</li>
+        <li>減った額の半分以上は<strong>8月8日〜9月30日の−15,836円</strong>。</li>
+        <li>大きく削ったのは<strong>見ていない時間に持っていた数回</strong>。46時間持った売り（−4,484円）と、仕事中に建てて放置した買い（約−1万円）。細かい往復は何百回でほぼトントンだった。</li>
+        <li>ルールの元にした過去検証に、1本先の値段を見てしまう誤りが見つかった。直すと成績はどれも下がった。</li>
+        <li>前回予告した「伸びなければ切る」の検証はやっていない。取引を止めたため。</li>
+        <li>次は<strong>4時間足を朝と夜の2回だけ見る</strong>。入るのは勘、出口と1回の損失（1,500円）は機械的に決める。</li>
+        <li>1,500円は口座の7.2%で、以前決めた2%を大きく超えている。過去検証の裏付けもない。</li>
+      </ul>
+    </div>
+
+    <p>次回（⑦）は、このやり方で取引した結果を書きます。何件たまったら書くかは決めていませんが、1件ごとに「入ったときの損切り・量・最後にどこで切られたか」を残していきます。</p>
+
+  </div>
+
+  <a href="../fx-losscut/" class="related-article">
+    <div class="related-article-text">
+      <div class="related-article-label">関連記事</div>
+      <div class="related-article-title">FXの強制ロスカットは何円で発動するか｜証拠金維持率の計算</div>
+    </div>
+    <span class="related-article-arrow">›</span>
+  </a>
+
+  <a href="../../fx-calc/" class="tool-cta">
+    <div class="tool-cta-left">
+      <div class="tool-cta-label">無料ツール</div>
+      <div class="tool-cta-title">FX計算ツール</div>
+      <div class="tool-cta-sub">必要証拠金・1pipsあたりの損益・証拠金維持率・適正ロットを計算できます</div>
+    </div>
+    <div class="tool-cta-arrow">›</div>
+  </a>
+
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div><div class="footer-brand">Money<span>Tools</span></div><p>資産形成に役立つ無料計算ツール</p></div>
+      <div class="footer-links">
+        <div><h4>ツール</h4><ul>
+            <li><a href="../../investment-sim/">積立投資シミュレーター</a></li>
+            <li><a href="../../position-calc/">ポジションサイズ計算ツール</a></li>
+            <li><a href="../../oco-calc/">OCO注文計算ツール</a></li>
+            <li><a href="../../profit-calc/">株式損益計算ツール</a></li>
+            <li><a href="../../nanpin-calc/">ナンピン計算ツール</a></li>
+            <li><a href="../../fx-calc/">FX計算ツール</a></li>
+            <li><a href="../../ideco-calc/">iDeCo節税額シミュレーター</a></li>
+            <li><a href="../../volume-calc/">出来高・売買代金チェック</a></li>
+            <li><a href="../../unrealized-calc/">保有株の評価損益</a></li>
+            <li><a href="../../yutai-calc/">株主優待利回り計算</a></li>
+            <li><a href="../../dividend-calc/">配当金計算ツール</a></li>
+          </ul></div>
+        <div><h4>情報</h4><ul>
+          <li><a href="../../privacy/">プライバシーポリシー</a></li>
+          <li><a href="../../disclaimer/">免責事項</a></li>
+          <li><a href="../../about/">運営者情報</a></li>
+          <li><a href="../../contact/">お問い合わせ</a></li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="footer-disclaimer">※ 本記事は個人の取引記録であり、投資成果を保証するものではありません。FXはレバレッジにより元本を超える損失が生じる可能性があります。投資判断はご自身の責任でお願いします。</div>
+    <div class="footer-bottom"><p>&copy; 2026 MoneyTools. All rights reserved.</p></div>
+  </div>
+</footer>
+<script src="../../js/nav.js"></script>
+</body>
+</html>
